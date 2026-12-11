@@ -22,7 +22,7 @@ concurrency:
 jobs:
   gitleaks:
     name: gitleaks
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, own-ci]
     timeout-minutes: 10
     env:
       GITLEAKS_VERSION: "8.30.1"
