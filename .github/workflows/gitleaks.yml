@@ -1,12 +1,13 @@
 name: gitleaks
 
 on:
-  pull_request_target:
+  pull_request:
+    branches:
+      - main
     types:
       - opened
       - reopened
       - synchronize
-      - edited
   push:
     branches:
       - main
@@ -16,7 +17,7 @@ permissions:
 
 concurrency:
   group: gitleaks-${{ github.event_name }}-${{ github.event.pull_request.number || github.sha }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request_target' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   gitleaks:
@@ -97,7 +98,7 @@ jobs:
           head_ref=""
 
           case "${EVENT_NAME}" in
-            pull_request_target)
+            pull_request)
               askpass="${prep_dir}/askpass.sh"
               trap 'rm -f "${askpass}"' EXIT
               cat <<'ASKPASS' > "${askpass}"
